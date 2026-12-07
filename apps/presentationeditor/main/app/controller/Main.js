@@ -2084,6 +2084,8 @@ define([
                             this.appOptions.customization.about = true;
                     }
                     Common.Utils.applyCustomization(this.appOptions.customization, mapCustomizationElements);
+                    // Austenite 수정: 고정으로 뺀 메뉴(LayoutManager 의 목록)는 라이선스와 상관없이 숨긴다
+                    !this.appOptions.canBrandingExt && Common.UI.LayoutManager.applyCustomization();
                     if (this.appOptions.canBrandingExt) {
                         Common.Utils.applyCustomization(this.appOptions.customization, mapCustomizationExtElements);
                         Common.UI.LayoutManager.applyCustomization();

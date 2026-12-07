@@ -57,20 +57,30 @@ Common.UI.LayoutManager = new(function() {
         _actionsStack = [],
         _processActions = 0, // 0 - processing stopped, 1 - in process, 2 - need to process again
         _arrPlugins = []; // all plugins that add controls to toolbar or menu items to toolbar buttons
+    // Austenite 수정(2026-12-07): 플랫폼에 넣어 쓰는 편집기라 아래 메뉴는 늘 뺀다(파일 메뉴는 플랫폼이 저장·내려받기를 맡는다).
+    // 연결 설정(customization.layout)과 상관없이 이 목록만 적용한다.
+    var _austeniteHidden = {
+        toolbar: { file: false, collaboration: false, protect: false, plugins: false },
+        header: { users: false, editMode: false, user: false },
+        statusBar: { textLang: false, docLang: false }
+    };
+
     var _init = function(config, licensed, api) {
         _config = config;
         _licensed = licensed;
         _api = api;
+        _applyCustomization(_austeniteHidden, undefined, undefined, true);
     };
 
-    var _applyCustomization = function(config, el, prefix) {
+    var _applyCustomization = function(config, el, prefix, fixed) {
+        if (!config && !prefix && !fixed) _applyCustomization(_austeniteHidden, el, undefined, true);
         !config && (config = _config);
-        if (!_licensed || !config) return;
+        if ((!_licensed && !fixed) || !config) return;
 
         for (var name in config) {
             if(config.hasOwnProperty(name)) {
                 if(typeof config[name] === 'object')
-                    _applyCustomization(config[name], el, (prefix || '') + name + '-');
+                    _applyCustomization(config[name], el, (prefix || '') + name + '-', fixed);
                 else if (config[name] === false) {
                     var selector = '[data-layout-name=' + (prefix || '') + name + ']',
                         cmp = el ? el.find(selector) : $(selector);
@@ -80,15 +90,16 @@ Common.UI.LayoutManager = new(function() {
         }
     };
 
-    var _isElementVisible = function(value, config, prefix) {
+    var _isElementVisible = function(value, config, prefix, fixed) {
+        if (!config && !prefix && !fixed && _isElementVisible(value, _austeniteHidden, undefined, true) === false) return false;
         !config && (config = _config);
-        if (!_licensed || !config) return true;
+        if ((!_licensed && !fixed) || !config) return true;
 
         var res = true;
         for (var name in config) {
             if(config.hasOwnProperty(name)) {
                 if(typeof config[name] === 'object')
-                    res = _isElementVisible(value, config[name], (prefix || '') + name + '-');
+                    res = _isElementVisible(value, config[name], (prefix || '') + name + '-', fixed);
                 else {
                     if (value === (prefix || '') + name) { // checked value is in config
                         res = config[name];
