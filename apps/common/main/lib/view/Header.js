@@ -159,12 +159,8 @@ define([
                             '</section>' +
                         '</section>';
 
-        // Austenite 수정(2026-12-07): 로고 대신 원 개발사·수정본·라이선스 안내(AGPL 추가 조건 3)를 둔다.
-        var templateLeftBox = '<section class="logo">' +
-                                '<a id="header-notice" href="https://github.com/sky-helper/web-apps/tree/austenite" target="_blank" rel="noopener" ' +
-                                    'title="Ascensio System SIA 의 ONLYOFFICE 를 Austenite 가 2026-12-07 수정한 판입니다. AGPL v3 라이선스">' +
-                                    'ONLYOFFICE 기반 수정본 · AGPL</a>' +
-                            '</section>';
+        // Austenite 수정(2026-12-07): 로고 자리를 비운다. 원 개발사·수정본·라이선스 안내(AGPL 추가 조건 3)는 ⓘ(정보) 화면에 둔다(About.js).
+        var templateLeftBox = '<section class="logo" style="display: none;"></section>';
 
         var templateTitleBox = '<section id="box-document-title">' +
                                 '<div class="extra"></div>' +
