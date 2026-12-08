@@ -2637,6 +2637,16 @@ define([
                 if (this._state.openDlg) return;
 
                 var me = this;
+                if (type == Asc.c_oAscAdvancedOptionsID.CSV && advOptions && advOptions.asc_getRecommendedSettings && advOptions.asc_getRecommendedSettings()) {
+                    // Austenite: CSV 옵션 창 없이 알아낸 인코딩·구분 기호로 바로 열고 저장한다
+                    var recommended = advOptions.asc_getRecommendedSettings();
+                    if (mode==2) {
+                        formatOptions && formatOptions.asc_setAdvancedOptions(recommended);
+                        me.api.asc_DownloadAs(formatOptions);
+                    } else
+                        me.api.asc_setAdvancedOptions(type, recommended);
+                    return;
+                }
                 if (type == Asc.c_oAscAdvancedOptionsID.CSV) {
                     let fileName = me.api && me.api.asc_getDocumentName(),
                         isTSV = fileName && fileName.toLowerCase().endsWith('.tsv'),
